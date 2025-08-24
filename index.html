@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GoRaksha - Protect Cows & Stray Animals</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+
+<body>
+  <header>
+    <div class="logo">GoRaksha</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report</a>
+      <a href="sponsor.html">Sponsor</a>
+      <a href="volunteer.html">Volunteer</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Cows Can't Speak. We Do It For Them.</h1>
+    <p>Report plastic-eating or injured cows. Help local shelters and volunteers.</p>
+    <a href="report.html" class="btn">Report Now</a>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <h3>Report Animal</h3>
+      <p>Alert volunteers and NGOs about cows in danger.</p>
+    </div>
+    <div class="feature">
+      <h3>Sponsor / Feed</h3>
+      <p>Provide food, vet care, and shelter support.</p>
+    </div>
+    <div class="feature">
+      <h3>Volunteer Connect</h3>
+      <p>Join the community to help feed or rescue animals.</p>
+    </div>
+  </section>
+
+  <section class="carousel-container">
+    <h2>Some Real-Life Situations</h2>
+    <div class="carousel">
+      <!-- Your images -->
+      <img src="images/cows/cow1.jpeg" alt="Cow 1" class="carousel-item" />
+      <img src="images/cows/cow2.jpeg" alt="Cow 2" class="carousel-item" />
+      <img src="images/cows/cow3.jpeg" alt="Cow 3" class="carousel-item" />
+      <img src="images/cows/cow4.jpeg" alt="Cow 4" class="carousel-item" />
+      <img src="images/cows/cow5.jpeg" alt="Cow 5" class="carousel-item" />
+      <img src="images/cows/cow6.jpeg" alt="Cow 6" class="carousel-item" />
+      <img src="images/cows/cow7.jpeg" alt="Cow 7" class="carousel-item" />
+      <img src="images/cows/cow8.jpeg" alt="Cow 8" class="carousel-item" />
+      <img src="images/cows/cow9.jpeg" alt="Cow 9" class="carousel-item" />
+      <img src="images/cows/cow10.jpeg" alt="Cow 10" class="carousel-item" />
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 GoRaksha | Built for CodeVeda Hackathon</p>
+  </footer>
+
+  <script>
+    const carousel = document.querySelector('.carousel');
+const items = Array.from(document.querySelectorAll('.carousel-item'));
+let currentIndex = 0;
+
+function updateActiveImage(index = currentIndex) {
+  items.forEach((item, i) => {
+    item.classList.toggle('active', i === index);
+  });
+}
+
+function scrollToImage(index) {
+  if (index < 0) index = 0;
+  if (index >= items.length) index = items.length - 1;
+
+  currentIndex = index;
+  const item = items[index];
+  const carouselRect = carousel.getBoundingClientRect();
+  const itemRect = item.getBoundingClientRect();
+
+  // Calculate scrollLeft to center the item
+  const scrollLeft =
+    carousel.scrollLeft + itemRect.left - carouselRect.left - (carouselRect.width / 2) + (itemRect.width / 2);
+
+  carousel.scrollTo({
+    left: scrollLeft,
+    behavior: 'smooth',
+  });
+
+  updateActiveImage(index);
+}
+
+// Auto scroll every 5 seconds
+let autoScrollInterval = setInterval(() => {
+  currentIndex++;
+  if (currentIndex >= items.length) currentIndex = 0;
+  scrollToImage(currentIndex);
+}, 3500);
+
+// Listen for arrow key events to manually scroll
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') {
+    clearInterval(autoScrollInterval); // pause auto scroll on manual action
+    currentIndex++;
+    if (currentIndex >= items.length) currentIndex = 0;
+    scrollToImage(currentIndex);
+
+    // Restart auto scroll after 5 seconds
+    autoScrollInterval = setInterval(() => {
+      currentIndex++;
+      if (currentIndex >= items.length) currentIndex = 0;
+      scrollToImage(currentIndex);
+    }, 3500);
+  }
+  if (e.key === 'ArrowLeft') {
+    clearInterval(autoScrollInterval); // pause auto scroll on manual action
+    currentIndex--;
+    if (currentIndex < 0) currentIndex = items.length - 1;
+    scrollToImage(currentIndex);
+
+    // Restart auto scroll after 5 seconds
+    autoScrollInterval = setInterval(() => {
+      currentIndex++;
+      if (currentIndex >= items.length) currentIndex = 0;
+      scrollToImage(currentIndex);
+    }, 5000);
+  }
+});
+
+// Initialize carousel state
+window.addEventListener('load', () => {
+  scrollToImage(currentIndex);
+});
+
+  </script>
+</body>
+</html>

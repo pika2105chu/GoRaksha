@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sponsor a Cow - GoRaksha</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">GoRaksha</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report</a>
+      <a href="sponsor.html" class="active">Sponsor</a>
+      <a href="volunteer.html">Volunteer</a>
+    </nav>
+  </header>
+
+  <section class="form-section">
+    <h2>Sponsor a Cow / Support a Shelter</h2>
+    <form id="sponsorForm">
+      <label>Select Shelter / Cow:</label>
+      <input type="text" id="shelter" placeholder="Shelter name or cow ID" required>
+
+      <label>Donation Amount (₹):</label>
+      <input type="number" id="amount" placeholder="e.g., 200" required>
+
+      <label>Your Name:</label>
+      <input type="text" id="donorName" placeholder="Your full name" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" placeholder="Your email" required>
+
+      <button type="submit">Donate</button>
+    </form>
+
+    <!-- Alert Box -->
+    <div id="sponsorAlertBox" style="margin-top: 15px;"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 GoRaksha | Built for CodeVeda Hackathon</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyASqIxgO-xfbXdyJF9Q6CXW9rih40hJ1ME",
+      authDomain: "goraksha-d2d09.firebaseapp.com",
+      projectId: "goraksha-d2d09",
+      storageBucket: "goraksha-d2d09.appspot.com",
+      messagingSenderId: "244765908730",
+      appId: "1:244765908730:web:d013e8289eeab9a405dd03"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const sponsorForm = document.getElementById("sponsorForm");
+    const sponsorAlertBox = document.getElementById("sponsorAlertBox");
+
+    sponsorForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      try {
+        await addDoc(collection(db, "sponsors"), {
+          shelter: document.getElementById("shelter").value,
+          amount: parseFloat(document.getElementById("amount").value),
+          donorName: document.getElementById("donorName").value,
+          email: document.getElementById("email").value,
+          timestamp: new Date()
+        });
+
+        sponsorAlertBox.innerHTML = "<p style='color:green;'>✅ Thank you for your support!</p>";
+        sponsorForm.reset();
+      } catch (error) {
+        console.error("Error submitting donation:", error);
+        sponsorAlertBox.innerHTML = `<p style='color:red;'>❌ Error: ${error.message}</p>`;
+      }
+    });
+  </script>
+</body>
+</html>

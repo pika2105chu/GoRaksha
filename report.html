@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Issue - GoRaksha</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">GoRaksha</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html" class="active">Report</a>
+      <a href="sponsor.html">Sponsor</a>
+      <a href="volunteer.html">Volunteer</a>
+    </nav>
+  </header>
+
+  <!-- Report Form -->
+  <section class="form-section">
+    <h2>Report an Issue</h2>
+    <form id="reportForm">
+      <label>Your Name:</label>
+      <input type="text" id="reportName" required />
+
+      <label>Contact:</label>
+      <input type="text" id="reportContact" required />
+
+      <label>Location:</label>
+      <input type="text" id="reportLocation" required />
+
+      <label>Description:</label>
+      <textarea id="reportDescription" required></textarea>
+
+      <button type="submit">Submit Report</button>
+    </form>
+
+    <div id="reportAlertBox" style="margin-top: 15px;"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 GoRaksha | Built for CodeVeda Hackathon</p>
+  </footer>
+
+  <!-- Firebase Script (No image upload) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyASqIxgO-xfbXdyJF9Q6CXW9rih40hJ1ME",
+      authDomain: "goraksha-d2d09.firebaseapp.com",
+      projectId: "goraksha-d2d09",
+      storageBucket: "goraksha-d2d09.appspot.com",
+      messagingSenderId: "244765908730",
+      appId: "1:244765908730:web:d013e8289eeab9a405dd03"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const reportForm = document.getElementById("reportForm");
+    const reportAlertBox = document.getElementById("reportAlertBox");
+
+    reportForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("reportName").value;
+      const contact = document.getElementById("reportContact").value;
+      const location = document.getElementById("reportLocation").value;
+      const description = document.getElementById("reportDescription").value;
+
+      try {
+        await addDoc(collection(db, "reports"), {
+          name,
+          contact,
+          location,
+          description,
+          timestamp: new Date()
+        });
+
+        reportAlertBox.innerHTML = "<p style='color:green;'>✅ Report submitted successfully!</p>";
+        reportForm.reset();
+      } catch (err) {
+        console.error("Error adding document: ", err);
+        reportAlertBox.innerHTML = `<p style='color:red;'>❌ Error: ${err.message}</p>`;
+      }
+    });
+  </script>
+
+</body>
+</html>
